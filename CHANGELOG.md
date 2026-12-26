@@ -1,2 +1,4 @@
 # Changes
-- Nothing yet.
+
+- `slug()` keeps letters with accents.
+- Apostrophes no longer split a word.
