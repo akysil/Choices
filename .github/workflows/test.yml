@@ -1,0 +1,17 @@
+name: Test
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CHANGELOG.md names the change
+        run: |
+          grep -q '^- ' CHANGELOG.md || { echo "CHANGELOG.md has no line about this change. Add one that starts with '- '."; exit 1; }
